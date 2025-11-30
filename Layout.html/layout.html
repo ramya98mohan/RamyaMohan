@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <head>
+        <script src="kit.fontawesome.com" crossorigin="anonymous"></script>
+    </head>
+
+</head>
+
+<style>
+    /* Basic Reset and Setup */
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        background-color: #dad1d9;
+        /* Black background for top bar/footer */
+        color: #121212;
+    }
+
+    /* Navigation Bar Styling */
+    .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 5%;
+        background-color: #4f064b;
+    }
+
+    .navbar ul {
+        list-style: none;
+        display: flex;
+    }
+
+    .navbar ul li a {
+        color: #fff;
+        text-decoration: none;
+        padding: 0 15px;
+        cursor: pointer;
+    }
+
+    .btn {
+        background-color: #430744;
+        color: white;
+    }
+
+    /* Hero Section Styling (The pink area) */
+    .hero-section {
+        display: flex;
+        background-color: #e91e63;
+        /* Pink color from the image */
+        padding: 50px 5%;
+        /* Ensure responsiveness for image positioning */
+    }
+
+    .hero-text {
+        flex: 1;
+        padding-right: 20px;
+    }
+
+    .hero-image {
+        flex: 1;
+        /* Use background image property here with a relevant image URL */
+        background-image: url('URL_TO_BRIDAL_IMAGE.jpg');
+        background-size: cover;
+        background-position: center;
+        min-height: 300px;
+        /* Adjust height as needed */
+    }
+
+    .quote-btn {
+        background-color: #000;
+        color: #fff;
+        padding: 10px 20px;
+        border: none;
+        cursor: pointer;
+        margin-top: 20px;
+    }
+
+    .grid-container {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        padding: 20px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .grid-item {
+        background-color: #c5e9f1;
+        padding: 20px;
+        border-radius: 5px;
+        text-align: center;
+    }
+
+    .maincontainer {
+        display: flex;
+        background-color: rgb(218, 89, 218);
+        background-size: cover;
+        background-position: center;
+    }
+
+    .containertwo {
+        padding: 80px;
+    }
+
+
+    .containerthree {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+        max-width: 1200px;
+        /* Adjust as needed */
+        padding: 20px;
+    }
+
+    .image-placeholder {
+        flex: 1;
+        /* In a real scenario, background images would be used here */
+        /* background-color: #ff69b4; /* Example color for the pink elements */
+        /* background-image: url('left-makeup-image.jpg'); */
+        background-size: cover;
+        background-position: center;
+    }
+
+
+
+    .content-area {
+        flex: 2;
+        /* Adjust flex ratio as needed */
+        padding: 0 20px;
+    }
+
+    .package-card {
+        background-color: #70c4e8;
+        /* The light blue color */
+        padding: 20px;
+        margin-bottom: 20px;
+        color: #000;
+    }
+
+    .package-card h1 {
+        font-size: 1.5rem;
+        margin-top: 0;
+    }
+
+    .package-card p {
+        margin: 10px 0;
+    }
+
+    .package-card hr {
+        border: 0;
+        border-top: 1px solid #000;
+        margin: 15px 0;
+    }
+
+    .package-card .details {
+        font-weight: bold;
+    }
+
+    .package-card button {
+        background-color: #fff;
+        border: none;
+        padding: 10px 20px;
+        cursor: pointer;
+        font-weight: bold;
+        margin-top: 10px;
+    }
+
+
+
+
+
+    .containerfour {
+        display: flex;
+        gap: 20px;
+        padding: 10px;
+        font-family: sans-serif;
+        background-color: #f7f3f9;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 300px;
+        margin: 0;
+    }
+
+    .card {
+        background-color: #ffffff;
+        padding: 25px;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        width: 250px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .overall-rating {
+        text-align: center;
+        justify-content: center;
+    }
+
+    .rating-value {
+        font-size: 48px;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+    .stars {
+        color: #ffb400;
+        /* A gold/yellow color for the stars */
+        font-size: 20px;
+        margin-bottom: 10px;
+        letter-spacing: 2px;
+    }
+
+    .rating-text {
+        font-size: 16px;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+    .company-name {
+        font-size: 14px;
+        color: #555;
+    }
+
+    .user-info {
+        display: flex;
+        align-items: center;
+        margin-bottom: 10px;
+    }
+
+    .avatar {
+        width: 40px;
+        height: 40px;
+        background-color: #6c63ff;
+        /* A purple/blue color for the avatar background */
+        color: #ffffff;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-weight: bold;
+        margin-right: 10px;
+    }
+
+    .user-name {
+        font-weight: bold;
+    }
+
+    .review-comment {
+        font-size: 14px;
+        color: #333;
+    }
+
+
+
+
+
+
+
+    footer {
+        background-color: #b816bb;
+        /* Deep purple background */
+        color: #fff;
+        padding: 40px 0 20px;
+    }
+
+    .containerfive {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    .footer-content {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        border-bottom: 1px solid #7c6a8a;
+        /* Lighter line above copyright */
+        padding-bottom: 20px;
+    }
+
+    .footer-section {
+        flex-basis: 22%;
+        margin-bottom: 20px;
+    }
+
+    .footer-section h4 {
+        color: #fff;
+        margin-bottom: 15px;
+        text-transform: uppercase;
+    }
+
+    .footer-section ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .footer-section ul li a {
+        color: #fff;
+        text-decoration: none;
+        display: block;
+        margin-bottom: 10px;
+        opacity: 0.8;
+    }
+
+    .footer-section ul li a:hover {
+        opacity: 1;
+    }
+
+    .footer-section p {
+        margin-bottom: 10px;
+        opacity: 0.8;
+    }
+
+    .footer-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 20px;
+        font-size: 0.9em;
+        opacity: 0.8;
+    }
+
+    .social-icons span {
+        margin-left: 15px;
+        font-size: 1.2em;
+        cursor: pointer;
+    }
+
+    .bi bi-person-rolodex :hover {
+        cursor: pointer;
+    }
+</style>
+
+<body>
+
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <img src="bueaty_lg2-removebg-preview.png" alt="logo" width="100px">
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="portfolio.html">Portfolio</a></li>
+                <li><a href="About Us.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+
+        </nav>
+        <div class="search-profile">
+            <input type="search" placeholder="Search">
+            <button>🔍</button>
+            <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor"
+                class="bi bi-person-rolodex" viewBox="0 0 16 16">
+                <path d="M8 9.05a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5" />
+                <path
+                    d="M1 1a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h.5a.5.5 0 0 0 .5-.5.5.5 0 0 1 1 0 .5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5.5.5 0 0 1 1 0 .5.5 0 0 0 .5.5h.5a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1H6.707L6 1.293A1 1 0 0 0 5.293 1zm0 1h4.293L6 2.707A1 1 0 0 0 6.707 3H15v10h-.085a1.5 1.5 0 0 0-2.4-.63C11.885 11.223 10.554 10 8 10c-2.555 0-3.886 1.224-4.514 2.37a1.5 1.5 0 0 0-2.4.63H1z" />
+            </svg>
+
+
+
+        </div>
+    </header>
+    <div class="icon">
+
+    </div>
+
+    <!-- Hero Section -->
+    <main class="hero-section">
+        <div class="hero-text">
+            <h1>Quality Bridal Makeup & Hair Styling Services</h1>
+            <p>Certified Professionals To Cater Your Bridal Makeup & Hairstyling Needs</p>
+
+            <a href="Book Now.html" class="btn">Request Quote</a>
+        </div>
+        <div class="hero-image">
+            <img src="face2-removebg-preview.png" alt="bride">
+            <!-- Image goes here, likely as a CSS background image or img tag -->
+        </div>
+    </main>
+
+    <div class="grid-container">
+
+        <div class="grid-item">
+            <h5>Bridal Makeup</h5>
+            <a href="Book Now.html" class="btn">BOOK NOW</a>
+        </div>
+        <div class="grid-item">
+            <img src="bridel2.jpeg" alt="Bridal Makeup" width="200px">
+        </div>
+
+        <div class="grid-item">
+            <h5>Party Makeup</h5>
+            <a href="Book Now.html" class="btn">BOOK NOW</a>
+        </div>
+        <div class="grid-item">
+            <img src="party w2.jpg" alt="Party Makeup" width="200px">
+        </div>
+        <div class="grid-items">
+            <img src="hairst.jpg" alt="Hair Styling" width="500px">
+        </div>
+        <div class="grid-item">
+            <h5>Hair Styling</h5>
+            <a href="Book Now.html" class="btn">BOOK NOW</a>
+        </div>
+
+        <div class="grid-item">
+            <img src="saree drap.jpg" alt="Saree Draping" width="200px">
+        </div>
+        <div class="grid-item">
+            <h5>Saree Draping</h5>
+            <a href="Book Now.html" class="btn">BOOK NOW</a>
+        </div>
+
+    </div>
+    <main class="maincontainer">
+        <div class="containerone">
+            <img src="makeover-removebg-preview.png" width="500px">
+        </div>
+        <div class="containertwo">
+            <h4>Why Choose Us?</h4>
+            <ul>
+                <li>Industry Standard Quality Products</li>
+                <li>Bridal Makeup And Hairstyling Services Provided By Friendly Certified Professionals With Advanced
+                    Techniques</li>
+                <li>Certified Bridal Makeup And Hairstyling Professionals At Affordable Budgets</li>
+            </ul>
+        </div>
+    </main>
+
+
+    <div class="containerthree">
+        <!-- Left image placeholder -->
+        <div class="image-placeholder left">
+            <img src="bueaty_pr2-removebg-preview.png" width="200px" height="500px">
+        </div>
+
+        <div class="content-area">
+            <div class="package-card">
+                <h1>Bridal Makeup Luxury Package</h1>
+                <p>Indulge In Bridal Elegance: Experience Our Luxury Makeup Package!</p>
+                <hr>
+                <p class="details">8 Hr</p>
+                <p class="details">Rs 25000 Negotiable</p>
+                <a href="Book Now.html" class="btn">Request To Book</a>
+            </div>
+
+            <div class="package-card">
+                <h1>Bridal Makeup Premium Package</h1>
+                <p>Indulge In Bridal Elegance: Experience Our Luxury Makeup</p>
+                <hr>
+                <p class="details">8 Hr</p>
+                <p class="details">Rs 25000 Negotiable</p>
+                <a href="Book Now.html" class="btn">Request To Book</a>
+            </div>
+        </div>
+
+        <!-- Right image placeholder -->
+        <div class="image-placeholder right">
+            <img src="bueaty_pr-removebg-preview.png" width="200px" height="500px">
+        </div>
+    </div>
+
+
+
+    <div class="containerfour">
+        <div class="card overall-rating">
+            <div class="rating-value">4.7</div>
+            <div class="stars">★★★★★</div>
+            <div class="rating-text">Google Overall Rating</div>
+            <div class="company-name">Booking Myna</div>
+        </div>
+        <div class="card review">
+            <div class="user-info">
+                <div class="avatar">M</div>
+                <div class="user-name">Manoj Ponda</div>
+            </div>
+            <div class="stars">★★★★★</div>
+            <div class="review-comment">Very Quick Response With Good Artist</div>
+        </div>
+        <div class="card review">
+            <div class="user-info">
+                <div class="avatar">S</div>
+                <div class="user-name">Shanvi Sharav</div>
+            </div>
+            <div class="stars">★★★★★</div>
+            <div class="review-comment">Very Quick Response With Good Artist</div>
+        </div>
+    </div>
+
+
+
+
+
+
+    <footer>
+        <div class="containerfive">
+            <div class="footer-content">
+                <div class="footer-section quick-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Services</a></li>
+                        <li><a href="#">Portfolio</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section services">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#">Mission</a></li>
+                        <li><a href="#">Integrations</a></li>
+                        <li><a href="#">Features</a></li>
+                        <li><a href="#">Pricing</a></li>
+                        <li><a href="#">Industries</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section other-links">
+                    <h4>Other Links</h4>
+                    <ul>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Testimonials</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Cancellation and Refund</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section contact-info">
+                    <h4>Contact Info</h4>
+                    <p>8-2-686/DR/9, Banjara Hills, Hyderabad, Telangana 500034</p>
+                    <p>+91-869-011-0011</p>
+                    <p>bookingmyna@gmail.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2008-2025 Makeover booking service. All Rights Reserved</p>
+                <div class="social-icons">
+                    <!-- Placeholder for social icons (e.g., using Font Awesome) -->
+
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                        class="bi bi-facebook" viewBox="0 0 16 16">
+                        <path
+                            d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951" />
+                    </svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                        class="bi bi-instagram" viewBox="0 0 16 16">
+                        <path
+                            d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334" />
+                    </svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                        class="bi bi-twitter" viewBox="0 0 16 16">
+                        <path
+                            d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334q.002-.211-.006-.422A6.7 6.7 0 0 0 16 3.542a6.7 6.7 0 0 1-1.889.518 3.3 3.3 0 0 0 1.447-1.817 6.5 6.5 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.32 9.32 0 0 1-6.767-3.429 3.29 3.29 0 0 0 1.018 4.382A3.3 3.3 0 0 1 .64 6.575v.045a3.29 3.29 0 0 0 2.632 3.218 3.2 3.2 0 0 1-.865.115 3 3 0 0 1-.614-.057 3.28 3.28 0 0 0 3.067 2.277A6.6 6.6 0 0 1 .78 13.58a6 6 0 0 1-.78-.045A9.34 9.34 0 0 0 5.026 15" />
+                    </svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                        class="bi bi-twitter-x" viewBox="0 0 16 16">
+                        <path
+                            d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+
+</body>
+
+</html>
